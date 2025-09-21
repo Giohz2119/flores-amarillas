@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Flores Amarillas 🌻</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(to top, #000000, #1a1a1a);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      position: relative;
+    }
+
+    .frase {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      z-index: 3;
+      opacity: 0;
+      animation: aparecer 3s ease-in-out forwards;
+      animation-delay: 1s;
+    }
+
+    .frase img {
+      width: 60px;
+      height: auto;
+      filter: drop-shadow(0 0 15px yellow);
+    }
+
+    .frase h1 {
+      font-size: 2.3em;
+      color: #ffd700;
+      text-shadow: 0 0 20px rgba(255,215,0,1), 0 0 40px rgba(255,215,0,0.7);
+      margin: 0;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* 🌻 Girasoles flotando */
+    .flower {
+      position: absolute;
+      bottom: 0;
+      width: 50px;
+      opacity: 0;
+      animation: subir 12s linear forwards;
+    }
+
+    @keyframes subir {
+      0% { transform: translateY(0) scale(0.5); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1); opacity: 0; }
+    }
+
+    /* Botón */
+    button {
+      margin-top: 30px;
+      padding: 12px 24px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 10px;
+      background: #ffd700;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255,215,0,0.7);
+      transition: transform 0.2s;
+      z-index: 3;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="frase">
+    <img src="girasol.png" alt="🌻">
+    <h1>Tu eres mi flor amarilla y espero que nunca te marchites</h1>
+    <img src="girasol.png" alt="🌻">
+  </div>
+
+  <button onclick="document.getElementById('cancion').play()">🌻 Oprimir 🌻</button>
+
+  <script>
+    // 🌻 Crear flores que suben
+    function crearFlor() {
+      const flor = document.createElement("img");
+      flor.src = "girasol.png";  // tu imagen transparente de girasol
+      flor.className = "flower";
+      flor.style.left = Math.random() * 100 + "vw"; 
+      flor.style.width = (40 + Math.random() * 40) + "px"; // tamaños variados
+      flor.style.animationDuration = (8 + Math.random() * 6) + "s"; // velocidad variada
+      document.body.appendChild(flor);
+
+      // eliminar cuando termine animación
+      setTimeout(() => flor.remove(), 14000);
+    }
+
+    // 🌻 Cada 800 ms nace un girasol
+    setInterval(crearFlor, 800);
+  </script>
+
+  <!-- 🎵 Música -->
+  <audio id="cancion" loop>
+    <source src="floricienta-flores-amararillas.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio HTML5.
+  </audio>
+
+</body>
+</html>
